@@ -1,0 +1,28 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Product Service
+            - id: product-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/products/**
+            
+            # User Service
+            - id: user-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/users/**
+            
+            # Order Service
+            - id: order-service
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/orders/**
